@@ -1,0 +1,7 @@
+# Ignore artifacts:
+dist
+coverage
+package-lock.json
+
+# Exported PRD: kept exactly as exported from Google Docs
+docs/prd/

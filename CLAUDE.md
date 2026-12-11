@@ -104,10 +104,10 @@ Flag any conflict in your plan instead of choosing silently.
 
 - Build tool: Vite
 - Framework: React
-- Language: TypeScript in strict mode. Avoid `any`.
+- Language: TypeScript 7 in strict mode. Avoid `any`.
 - Styling: Tailwind CSS
 - Testing: Vitest
-- Linting and formatting: ESLint and Prettier
+- Linting and formatting: Oxlint and Prettier
 - Package manager: npm. Commit `package-lock.json`.
 - Node: the version pinned in `.nvmrc`
 - CI: a GitHub Action runs lint, tests, and build on every PR
