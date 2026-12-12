@@ -36,3 +36,8 @@ export function stitchImageUrl(stitch: Stitch): string {
   }
   return url;
 }
+
+/** Looks up a stitch's full data by its id. Returns undefined for an unknown id. */
+export function findStitch(id: string): Stitch | undefined {
+  return stitches.find((stitch) => stitch.id === id);
+}

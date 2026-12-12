@@ -1,12 +1,15 @@
 import { stitches } from "../data/stitches";
 import StitchCard from "./StitchCard";
 
-function StitchGrid() {
+type StitchGridProps = {
+  /** Id of the selected stitch, or null when none is selected. */
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+};
+
+function StitchGrid({ selectedId, onSelect }: StitchGridProps) {
   return (
-    <section
-      aria-labelledby="stitch-choice-heading"
-      className="flex flex-col gap-4"
-    >
+    <section className="flex flex-col gap-4">
       <div className="flex items-center leading-[1.45]">
         <h2
           id="stitch-choice-heading"
@@ -16,13 +19,20 @@ function StitchGrid() {
         </h2>
         <p className="text-xs">Choose one</p>
       </div>
-      <ul className="grid grid-cols-3 gap-x-3 gap-y-4">
+      <div
+        role="radiogroup"
+        aria-labelledby="stitch-choice-heading"
+        className="grid grid-cols-3 gap-x-3 gap-y-4"
+      >
         {stitches.map((stitch) => (
-          <li key={stitch.id}>
-            <StitchCard stitch={stitch} />
-          </li>
+          <StitchCard
+            key={stitch.id}
+            stitch={stitch}
+            state={stitch.id === selectedId ? "Selected" : "Unselected"}
+            onSelect={onSelect}
+          />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
