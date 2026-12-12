@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { findStitch, stitchImageUrl, stitches } from "./stitches";
+import {
+  DEFAULT_STITCH_ID,
+  findStitch,
+  stitchImageUrl,
+  stitches,
+} from "./stitches";
 
 // Every file in /assets, found by Vite at build time. A path is only listed
 // if the file really exists.
@@ -58,5 +63,13 @@ describe("stitches", () => {
 
   it("returns undefined for an unknown id", () => {
     expect(findStitch("not-a-stitch")).toBeUndefined();
+  });
+
+  it("has a default stitch id that matches a stitch in the data", () => {
+    expect(findStitch(DEFAULT_STITCH_ID)).toBeDefined();
+  });
+
+  it("uses Half Double as the default stitch", () => {
+    expect(findStitch(DEFAULT_STITCH_ID)?.name).toBe("Half Double");
   });
 });
