@@ -1,6 +1,6 @@
 # Design notes
 
-- **Figma file:** [Blanket Bloom](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom). Sharing is set to view-only for anyone with the link.
+- **Figma file:** [Blanket Bloom](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom). Sharing should be view-only for anyone with the link (a Figma setting the PM manages).
 - **Full design document:** [Confluence](https://blanketbloom.atlassian.net/wiki/x/AYAF)
 
 ## Design tokens
