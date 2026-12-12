@@ -1,6 +1,17 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import App from "./App";
+import { stitches } from "./data/stitches";
+
+function selectedNames() {
+  return stitches
+    .filter(
+      (stitch) =>
+        (screen.getByRole("radio", { name: stitch.name }) as HTMLInputElement)
+          .checked,
+    )
+    .map((stitch) => stitch.name);
+}
 
 describe("App", () => {
   it("renders the header, main area and footer in order", () => {
@@ -15,5 +26,35 @@ describe("App", () => {
     expect(
       main.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  it("starts with no stitch selected", () => {
+    render(<App />);
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it("selects one stitch at a time and never deselects", () => {
+    render(<App />);
+
+    // Clicking the photo selects the card.
+    fireEvent.click(screen.getByRole("img", { name: "Granny" }));
+    expect(selectedNames()).toEqual(["Granny"]);
+
+    fireEvent.click(screen.getByRole("radio", { name: "Moss" }));
+    expect(selectedNames()).toEqual(["Moss"]);
+
+    // Re-clicking the selected stitch changes nothing.
+    fireEvent.click(screen.getByRole("radio", { name: "Moss" }));
+    expect(selectedNames()).toEqual(["Moss"]);
+  });
+
+  it("clears the selection on a fresh load (page refresh)", () => {
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByRole("radio", { name: "Alpine" }));
+    expect(selectedNames()).toEqual(["Alpine"]);
+
+    unmount();
+    render(<App />);
+    expect(selectedNames()).toEqual([]);
   });
 });
