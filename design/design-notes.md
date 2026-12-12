@@ -3,6 +3,15 @@
 - **Figma file:** [Blanket Bloom](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom). Sharing should be view-only for anyone with the link (a Figma setting the PM manages).
 - **Full design document:** [Confluence](https://blanketbloom.atlassian.net/wiki/x/AYAF)
 
+### Figma pages
+
+| Page                  | What's on it                                                                                                         | Link                                                                                                           |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| User Interaction Flow | Flowchart of the builder: stitch, color, pattern, render, generate                                                   | [Open](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom?node-id=0-1&t=xwomafG6zOtM4zPq-1)     |
+| Wireframe             | The blanket builder in its 3 states (default, selection change, generate update)                                     | [Open](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom?node-id=20-2&t=xwomafG6zOtM4zPq-1)    |
+| Prototype             | Step-by-step prototype screens: pick a stitch, add 2 colors, choose a pattern, generate the blanket and instructions | [Open](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom?node-id=83-4134&t=xwomafG6zOtM4zPq-1) |
+| Resources             | Design Tokens frame (colors, fonts) and the component library                                                        | [Open](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom?node-id=83-2877&t=xwomafG6zOtM4zPq-1) |
+
 ## Design tokens
 
 The Figma file has no Figma Variables. Tokens are documented in the **Design Tokens** frame on the **Resources** page, and that frame is the source of truth. The same values are set in Tailwind's `@theme` block in [`src/index.css`](../src/index.css).
