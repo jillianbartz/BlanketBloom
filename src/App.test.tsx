@@ -3,10 +3,17 @@ import { describe, expect, it } from "vitest";
 import App from "./App";
 
 describe("App", () => {
-  it("shows the Blanket Bloom placeholder heading", () => {
+  it("renders the header, main area and footer in order", () => {
     render(<App />);
+    const header = screen.getByRole("banner");
+    const main = screen.getByRole("main");
+    const footer = screen.getByRole("contentinfo");
+
     expect(
-      screen.getByRole("heading", { level: 1, name: "Blanket Bloom" }),
-    ).toBeInTheDocument();
+      header.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      main.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });
