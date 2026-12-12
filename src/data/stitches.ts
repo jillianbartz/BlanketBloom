@@ -41,3 +41,6 @@ export function stitchImageUrl(stitch: Stitch): string {
 export function findStitch(id: string): Stitch | undefined {
   return stitches.find((stitch) => stitch.id === id);
 }
+
+/** The stitch selected when the page opens or is refreshed. */
+export const DEFAULT_STITCH_ID = "half-double";
