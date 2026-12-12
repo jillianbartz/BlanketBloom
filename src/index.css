@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+/* Design tokens from the Figma "Design Tokens" frame. See design/design-notes.md. */
+@theme {
+  --color-dark-green: #3c4d3e;
+  --color-light-green: #527553;
+  --color-pink: #eecac1;
+  --color-cream: #fff3e7;
+
+  --font-display: "Macondo", cursive;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-body text-dark-green;
+  }
+}

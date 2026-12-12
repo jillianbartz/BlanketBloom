@@ -8,7 +8,7 @@ It is a portfolio project. Work is tracked in Jira project **BB**.
 
 - PRD: [docs/prd/blanket-bloom-v1-prd.md](docs/prd/blanket-bloom-v1-prd.md) (exported from the [Google Doc](https://docs.google.com/document/d/1tz6HsifNvGfgb0oXS2ZFV6YjknZp2ZOnECkxIcODZ0Q/edit), which is the source of truth)
 - Scoping decisions: [docs/scoping-decisions.md](docs/scoping-decisions.md)
-- Figma design: [Blanket Bloom](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom)
+- Figma design: [Blanket Bloom](https://www.figma.com/design/lT9oPBN9WmwraJHZvTSNrl/Blanket-Bloom), with tokens and specs in [design/design-notes.md](design/design-notes.md)
 - Jira: [Blanket Bloom board](https://blanketbloom.atlassian.net/jira/software/projects/BB)
 
 ## Stack

@@ -1,9 +1,14 @@
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+
 function App() {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-3 bg-[#fff3e7] px-6 text-center text-[#3f4a3c]">
-      <h1 className="text-5xl font-semibold tracking-tight">Blanket Bloom</h1>
-      <p className="text-lg">Plan your next crochet blanket. Coming soon.</p>
-    </main>
+    <div className="mx-auto flex min-h-svh w-full max-w-[1200px] flex-col gap-10 px-16 py-12">
+      <Header />
+      {/* The blanket builder goes here in later stories. */}
+      <main className="flex-1" />
+      <Footer />
+    </div>
   );
 }
 
