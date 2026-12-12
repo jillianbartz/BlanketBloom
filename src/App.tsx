@@ -2,12 +2,15 @@ import { useState } from "react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import StitchGrid from "./components/StitchGrid";
+import { DEFAULT_STITCH_ID } from "./data/stitches";
 
 function App() {
-  // The selected stitch for this page session. It lives only in memory, so a
-  // refresh clears it. Later features (preview, directions) read it from here
-  // and use findStitch() for the stitch's full data.
-  const [selectedStitchId, setSelectedStitchId] = useState<string | null>(null);
+  // The selected stitch for this page session. It starts as the default
+  // (Half Double) and lives only in memory, so a refresh resets it to the
+  // default. It is always a valid stitch id, so later features (preview,
+  // directions) can read it from here and use findStitch() for the full data.
+  const [selectedStitchId, setSelectedStitchId] =
+    useState<string>(DEFAULT_STITCH_ID);
 
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-[1200px] flex-col gap-10 px-16 py-12">

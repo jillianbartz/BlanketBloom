@@ -2,8 +2,8 @@ import { stitches } from "../data/stitches";
 import StitchCard from "./StitchCard";
 
 type StitchGridProps = {
-  /** Id of the selected stitch, or null when none is selected. */
-  selectedId: string | null;
+  /** Id of the selected stitch. */
+  selectedId: string;
   onSelect: (id: string) => void;
 };
 

@@ -28,9 +28,14 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
-  it("starts with no stitch selected", () => {
+  it("starts with Half Double selected, in the Selected style", () => {
     render(<App />);
-    expect(selectedNames()).toEqual([]);
+    expect(selectedNames()).toEqual(["Half Double"]);
+    const card = screen
+      .getByRole("radio", { name: "Half Double" })
+      .closest("label")
+      ?.querySelector("figure");
+    expect(card).toHaveAttribute("data-state", "Selected");
   });
 
   it("selects one stitch at a time and never deselects", () => {
@@ -48,13 +53,13 @@ describe("App", () => {
     expect(selectedNames()).toEqual(["Moss"]);
   });
 
-  it("clears the selection on a fresh load (page refresh)", () => {
+  it("resets to Half Double on a fresh load (page refresh)", () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole("radio", { name: "Alpine" }));
     expect(selectedNames()).toEqual(["Alpine"]);
 
     unmount();
     render(<App />);
-    expect(selectedNames()).toEqual([]);
+    expect(selectedNames()).toEqual(["Half Double"]);
   });
 });

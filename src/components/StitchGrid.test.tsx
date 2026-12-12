@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { stitches } from "../data/stitches";
 import StitchGrid from "./StitchGrid";
 
-function renderGrid(selectedId: string | null = null, onSelect = vi.fn()) {
+function renderGrid(selectedId = "half-double", onSelect = vi.fn()) {
   render(<StitchGrid selectedId={selectedId} onSelect={onSelect} />);
   return onSelect;
 }
