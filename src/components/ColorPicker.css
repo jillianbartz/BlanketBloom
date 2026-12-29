@@ -26,7 +26,8 @@
   width: 14px;
   height: 14px;
   border: 2px solid var(--color-dark-green);
-  box-shadow: none;
+  /* Not in Figma: keeps the dark handle visible on dark colors. */
+  box-shadow: 0 0 0 1.5px var(--color-cream);
 }
 
 .color-picker .react-colorful__hue-pointer {
