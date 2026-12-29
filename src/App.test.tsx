@@ -13,6 +13,18 @@ function selectedNames() {
     .map((stitch) => stitch.name);
 }
 
+function colorNames() {
+  return screen
+    .getAllByRole("radio", { name: /^Color/ })
+    .map((radio) => radio.ariaLabel);
+}
+
+function typeHex(value: string) {
+  fireEvent.change(screen.getByRole("textbox", { name: "HEX" }), {
+    target: { value },
+  });
+}
+
 describe("App", () => {
   it("renders the header, main area and footer in order", () => {
     render(<App />);
@@ -64,19 +76,34 @@ describe("App", () => {
   });
 
   it("shows the default color palette below the stitch choice", () => {
-    const { unmount } = render(<App />);
+    render(<App />);
     const headings = screen.getAllByRole("heading", { level: 2 });
     expect(headings.map((heading) => heading.textContent)).toEqual([
       "Stitch choice",
       "Color palette",
     ]);
-    expect(screen.getByText("Color 1: #527553")).toBeInTheDocument();
-    expect(screen.getByText("Color 2: empty")).toBeInTheDocument();
+    expect(colorNames()).toEqual(["Color 1: #527553", "Color 2: empty"]);
+  });
 
-    // A fresh load (page refresh) starts from the default again.
+  it("edits each color separately and resets both on a fresh load", () => {
+    const { unmount } = render(<App />);
+    typeHex("#B05A7A");
+    expect(colorNames()).toEqual(["Color 1: #B05A7A", "Color 2: empty"]);
+
+    fireEvent.click(screen.getByRole("radio", { name: /Color 2/ }));
+    typeHex("#8F572F");
+    expect(colorNames()).toEqual(["Color 1: #B05A7A", "Color 2: #8F572F"]);
+
+    // An incomplete code changes nothing.
+    typeHex("#ABC");
+    expect(colorNames()).toEqual(["Color 1: #B05A7A", "Color 2: #8F572F"]);
+
+    // Choosing colors leaves the stitch alone.
+    expect(selectedNames()).toEqual(["Half Double"]);
+
     unmount();
     render(<App />);
-    expect(screen.getByText("Color 1: #527553")).toBeInTheDocument();
-    expect(screen.getByText("Color 2: empty")).toBeInTheDocument();
+    expect(colorNames()).toEqual(["Color 1: #527553", "Color 2: empty"]);
+    expect(screen.getByRole("radio", { name: /Color 1/ })).toBeChecked();
   });
 });

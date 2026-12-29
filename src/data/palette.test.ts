@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_PALETTE, isHexCode } from "./palette";
+import { DEFAULT_PALETTE, isHexCode, setPaletteColor } from "./palette";
 
 describe("palette", () => {
   it("has exactly the fields color-1 and color-2", () => {
@@ -28,4 +28,35 @@ describe("isHexCode", () => {
       expect(isHexCode(value)).toBe(false);
     },
   );
+});
+
+describe("setPaletteColor", () => {
+  const start = { "color-1": "#112233", "color-2": "#445566" };
+
+  it("changes color-1 and leaves color-2 alone", () => {
+    const next = setPaletteColor(start, "color-1", "#AABBCC");
+    expect(next).toEqual({ "color-1": "#AABBCC", "color-2": "#445566" });
+  });
+
+  it("changes color-2 and leaves color-1 alone", () => {
+    const next = setPaletteColor(start, "color-2", "#AABBCC");
+    expect(next).toEqual({ "color-1": "#112233", "color-2": "#AABBCC" });
+  });
+
+  it("fills the empty color-2", () => {
+    const next = setPaletteColor(DEFAULT_PALETTE, "color-2", "#FFFFFF");
+    expect(next).toEqual({ "color-1": "#527553", "color-2": "#FFFFFF" });
+  });
+
+  it.each(["", "#", "#ABC", "#ABCDE", "AABBCC", "#GGGGGG"])(
+    "ignores the invalid code %j",
+    (value) => {
+      expect(setPaletteColor(start, "color-1", value)).toEqual(start);
+    },
+  );
+
+  it("allows both colors to be the same", () => {
+    const next = setPaletteColor(start, "color-2", "#112233");
+    expect(next).toEqual({ "color-1": "#112233", "color-2": "#112233" });
+  });
 });
