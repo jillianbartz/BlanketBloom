@@ -20,7 +20,7 @@ The Figma file has no Figma Variables. Tokens are documented in the **Design Tok
 
 | Name        | Hex       | Tailwind name | Used for                                |
 | ----------- | --------- | ------------- | --------------------------------------- |
-| dark-green  | `#3C4D3E` | `dark-green`  | Main text, headings                     |
+| dark-green  | `#3C4D3E` | `dark-green`  | Main text, headings, Delete button      |
 | light-green | `#527553` | `light-green` | Footer text, selected outlines, accents |
 | pink        | `#EECAC1` | `pink`        | Borders, dividers, selected card fill   |
 | cream       | `#FFF3E7` | `cream`       | Page background                         |
@@ -46,9 +46,24 @@ Both fonts load from Google Fonts (see `index.html`). License details are in [as
   - Title "Blanket Bloom": Macondo 59px, line-height 1.45, dark-green.
   - Tagline "Where your next crochet project blooms": DM Sans 16px, line-height 1.45, dark-green.
 - **Flower corners** (nodes 53:2 and 53:703): 180 × 140 each, 28px from the top and 36px from the left and right edges of the frame. The right one is the left one mirrored.
+- **Color palette** (node 21:7): title in Macondo 25.5px, then a 576px row of three equal columns with 14px gaps: color 1, color 2 and the picker.
+  - **Color boxes:** 152px high with 10px corners. The selected box has a 1px light-green border, the other a 1px pink border. The hex code is below in DM Sans 11px, or "#" when the box is empty.
+  - **Delete button** (node 156:227): 56 × 24 with 8px corners, dark-green with cream DM Sans Medium 11px text. It sits on color 2's hex code line, right-aligned, and only shows when color 2 has a color.
+  - **Picker** (node 21:52): 112px high color area, 10px hue bar and 39px hex field with 10px gaps, starting 6px below the top of the boxes. Built with [react-colorful](https://github.com/omgovich/react-colorful).
 - **Footer** (node 21:11): "Made with ♡ by Jillian Bartz", Macondo 15.5px, line-height 21px, light-green, centered.
 
 Several Figma layer names are out of date (for example, the tagline layer is named "Choose your stitches. Find your colors. Make it yours."). Build from the visible text, not the layer names.
+
+## Where the app differs from Figma
+
+These differences are on purpose:
+
+- **Picker color on page load:** the picker starts on color 1's green (`#527553`). Figma shows cream (`#FFF3E7`).
+- **Picker handle:** has a thin cream ring, so the dark handle stays visible on dark colors.
+- **Hex codes below the boxes:** always sit on a 24px line. In Figma they move down 4px when color 2 is filled, which would make the text jump.
+- **Keyboard focus:** the control in use gets a 2px dark-green outline. Figma has no focus style.
+
+The selected border is the same green as the default color, so color 1 doesn't look selected on page load. That matches Figma and is a PM decision.
 
 ## Exports in this folder
 
@@ -59,4 +74,4 @@ Several Figma layer names are out of date (for example, the tagline layer is nam
 | `wireframe-generate-update.png`  | Blanket builder (STATE: GENERATE UPDATE), 55:228 |
 | `user-interaction-flow.png`      | User Interaction Flow, 13:2                      |
 
-Exported on 2026-12-11. Re-export when the Figma file changes.
+Exported on 2026-12-29. Re-export when the Figma file changes.
