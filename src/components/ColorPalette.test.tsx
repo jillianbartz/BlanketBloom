@@ -53,4 +53,15 @@ describe("ColorPalette", () => {
     }
     expect(container.innerHTML).toBe(before);
   });
+
+  it("does not change the boxes when a color is chosen in the picker", () => {
+    render(<ColorPalette palette={DEFAULT_PALETTE} />);
+    const before = boxes().map((box) => box.innerHTML);
+    const field = screen.getByRole("textbox", { name: "HEX" });
+    expect(field).toHaveValue("#527553");
+
+    fireEvent.change(field, { target: { value: "#AABBCC" } });
+    expect(field).toHaveValue("#AABBCC");
+    expect(boxes().map((box) => box.innerHTML)).toEqual(before);
+  });
 });

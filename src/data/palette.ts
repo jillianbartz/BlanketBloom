@@ -7,11 +7,16 @@ export type Palette = {
   "color-2": PaletteColor;
 };
 
+const DEFAULT_COLOR = "#527553";
+
 /** The palette when the page opens or is refreshed: green, and one empty box. */
 export const DEFAULT_PALETTE: Palette = {
-  "color-1": "#527553",
+  "color-1": DEFAULT_COLOR,
   "color-2": null,
 };
+
+/** The picker starts on the same green as color-1. */
+export const DEFAULT_PICKER_COLOR: string = DEFAULT_COLOR;
 
 /** True for "#" followed by exactly 6 hex digits, in upper or lower case. */
 export function isHexCode(value: string): boolean {

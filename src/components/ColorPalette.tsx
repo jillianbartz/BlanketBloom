@@ -1,4 +1,10 @@
-import type { Palette, PaletteColor } from "../data/palette";
+import { useState } from "react";
+import {
+  DEFAULT_PICKER_COLOR,
+  type Palette,
+  type PaletteColor,
+} from "../data/palette";
+import ColorPicker from "./ColorPicker";
 
 type ColorBoxProps = {
   /** Name for screen readers, such as "Color 1". */
@@ -28,8 +34,11 @@ type ColorPaletteProps = {
   palette: Palette;
 };
 
-// Display only. Choosing and changing colors come in later stories.
 function ColorPalette({ palette }: ColorPaletteProps) {
+  // The picker's own color. It isn't connected to the boxes or the stored
+  // palette yet; BB-15 does that.
+  const [pickerColor, setPickerColor] = useState(DEFAULT_PICKER_COLOR);
+
   return (
     <section
       aria-labelledby="color-palette-heading"
@@ -41,11 +50,13 @@ function ColorPalette({ palette }: ColorPaletteProps) {
       >
         Color palette
       </h2>
-      {/* The third column is for the hex code picker, added in BB-14. */}
-      <ul className="grid grid-cols-3 gap-[14px]">
-        <ColorBox label="Color 1" color={palette["color-1"]} />
-        <ColorBox label="Color 2" color={palette["color-2"]} />
-      </ul>
+      <div className="grid grid-cols-3 gap-[14px]">
+        <ul className="col-span-2 grid grid-cols-2 gap-[14px]">
+          <ColorBox label="Color 1" color={palette["color-1"]} />
+          <ColorBox label="Color 2" color={palette["color-2"]} />
+        </ul>
+        <ColorPicker color={pickerColor} onChange={setPickerColor} />
+      </div>
     </section>
   );
 }
