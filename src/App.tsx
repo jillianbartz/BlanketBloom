@@ -3,7 +3,12 @@ import ColorPalette from "./components/ColorPalette";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import StitchGrid from "./components/StitchGrid";
-import { DEFAULT_PALETTE, setPaletteColor, type Palette } from "./data/palette";
+import {
+  clearSecondColor,
+  DEFAULT_PALETTE,
+  setPaletteColor,
+  type Palette,
+} from "./data/palette";
 import { DEFAULT_STITCH_ID } from "./data/stitches";
 
 function App() {
@@ -33,6 +38,7 @@ function App() {
             onColorChange={(slot, color) =>
               setPalette((current) => setPaletteColor(current, slot, color))
             }
+            onDeleteSecondColor={() => setPalette(clearSecondColor)}
           />
         </div>
         {/* The blanket preview column goes here in a later epic. */}

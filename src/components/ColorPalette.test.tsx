@@ -5,8 +5,15 @@ import ColorPalette from "./ColorPalette";
 
 function renderPalette(palette: Palette = DEFAULT_PALETTE) {
   const onColorChange = vi.fn();
-  render(<ColorPalette palette={palette} onColorChange={onColorChange} />);
-  return onColorChange;
+  const onDeleteSecondColor = vi.fn();
+  render(
+    <ColorPalette
+      palette={palette}
+      onColorChange={onColorChange}
+      onDeleteSecondColor={onDeleteSecondColor}
+    />,
+  );
+  return { onColorChange, onDeleteSecondColor };
 }
 
 const box = (name: RegExp) => screen.getByRole("radio", { name });
@@ -56,7 +63,7 @@ describe("ColorPalette", () => {
   });
 
   it("shows white in the picker for the empty box without filling it", () => {
-    const onColorChange = renderPalette();
+    const { onColorChange } = renderPalette();
     fireEvent.click(swatch(/Color 2/) as Element);
     expect(field()).toHaveValue("#FFFFFF");
     expect(caption(/Color 2/)?.textContent).toBe("#");
@@ -64,7 +71,7 @@ describe("ColorPalette", () => {
   });
 
   it("changes only the selected box's color", () => {
-    const onColorChange = renderPalette();
+    const { onColorChange } = renderPalette();
     fireEvent.change(field(), { target: { value: "#B05A7A" } });
     expect(onColorChange).toHaveBeenLastCalledWith("color-1", "#B05A7A");
 
@@ -72,5 +79,23 @@ describe("ColorPalette", () => {
     fireEvent.change(field(), { target: { value: "#8F572F" } });
     expect(onColorChange).toHaveBeenLastCalledWith("color-2", "#8F572F");
     expect(onColorChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("has no delete button while color-2 is empty", () => {
+    renderPalette();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("has a delete button for color-2 only", () => {
+    const { onDeleteSecondColor } = renderPalette({
+      "color-1": "#112233",
+      "color-2": "#AABBCC",
+    });
+    // getByRole fails if there is more than one button.
+    const button = screen.getByRole("button");
+    expect(button).toHaveAccessibleName("Delete Color 2");
+    expect(button).toHaveTextContent("Delete");
+    fireEvent.click(button);
+    expect(onDeleteSecondColor).toHaveBeenCalledTimes(1);
   });
 });

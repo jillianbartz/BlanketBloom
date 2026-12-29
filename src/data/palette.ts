@@ -35,3 +35,11 @@ export function setPaletteColor(
 ): Palette {
   return isHexCode(color) ? { ...palette, [slot]: color } : palette;
 }
+
+/**
+ * Returns the palette with color-2 emptied. color-1 can't be deleted, so the
+ * palette always has at least one color.
+ */
+export function clearSecondColor(palette: Palette): Palette {
+  return { ...palette, "color-2": null };
+}
