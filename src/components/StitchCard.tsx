@@ -1,7 +1,7 @@
 import { stitchImageUrl, type Stitch } from "../data/stitches";
 
 /** Mirrors the "Property 1" variant of the Figma stitch option component. */
-export type StitchCardState = "Selected" | "Unselected";
+type StitchCardState = "Selected" | "Unselected";
 
 type StitchCardProps = {
   stitch: Stitch;
@@ -39,7 +39,6 @@ function StitchCard({ stitch, state, onSelect }: StitchCardProps) {
           alt={stitch.name}
           width={168}
           height={92}
-          loading="eager"
           className="h-[92px] w-full rounded-[9px] object-cover"
         />
         <figcaption className="text-center text-[13px] leading-[1.45]">
