@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_PALETTE, isHexCode, setPaletteColor } from "./palette";
+import {
+  clearSecondColor,
+  DEFAULT_PALETTE,
+  isHexCode,
+  setPaletteColor,
+} from "./palette";
 
 describe("palette", () => {
   it("has exactly the fields color-1 and color-2", () => {
@@ -58,5 +63,15 @@ describe("setPaletteColor", () => {
   it("allows both colors to be the same", () => {
     const next = setPaletteColor(start, "color-2", "#112233");
     expect(next).toEqual({ "color-1": "#112233", "color-2": "#112233" });
+  });
+});
+
+describe("clearSecondColor", () => {
+  it("empties color-2 and leaves color-1 alone", () => {
+    const start = { "color-1": "#112233", "color-2": "#445566" };
+    expect(clearSecondColor(start)).toEqual({
+      "color-1": "#112233",
+      "color-2": null,
+    });
   });
 });
