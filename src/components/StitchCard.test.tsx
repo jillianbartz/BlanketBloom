@@ -55,4 +55,20 @@ describe("StitchCard", () => {
     ).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("img", { name: "Granny" })).toBeInTheDocument();
   });
+
+  it("shows a box with the stitch name when the photo fails to load", () => {
+    const onSelect = vi.fn();
+    render(
+      <StitchCard stitch={granny} state="Unselected" onSelect={onSelect} />,
+    );
+    fireEvent.error(screen.getByRole("img", { name: "Granny" }));
+
+    const fallback = screen.getByRole("img", { name: "Granny" });
+    expect(fallback.tagName).toBe("DIV");
+    expect(fallback).toHaveTextContent("Granny");
+
+    // The card can still be selected.
+    fireEvent.click(fallback);
+    expect(onSelect).toHaveBeenCalledWith("granny");
+  });
 });
