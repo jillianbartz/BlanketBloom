@@ -45,4 +45,30 @@ describe("StitchCard", () => {
     expect(onSelect).not.toHaveBeenCalled();
     expect(screen.getByRole("radio", { name: "Granny" })).toBeChecked();
   });
+
+  it("hides the visible caption from screen readers but keeps the alt text", () => {
+    render(
+      <StitchCard stitch={granny} state="Unselected" onSelect={vi.fn()} />,
+    );
+    expect(
+      screen.getByText("Granny", { selector: "figcaption" }),
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("img", { name: "Granny" })).toBeInTheDocument();
+  });
+
+  it("shows a box with the stitch name when the photo fails to load", () => {
+    const onSelect = vi.fn();
+    render(
+      <StitchCard stitch={granny} state="Unselected" onSelect={onSelect} />,
+    );
+    fireEvent.error(screen.getByRole("img", { name: "Granny" }));
+
+    const fallback = screen.getByRole("img", { name: "Granny" });
+    expect(fallback.tagName).toBe("DIV");
+    expect(fallback).toHaveTextContent("Granny");
+
+    // The card can still be selected.
+    fireEvent.click(fallback);
+    expect(onSelect).toHaveBeenCalledWith("granny");
+  });
 });

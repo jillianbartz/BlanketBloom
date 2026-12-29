@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { stitchImageUrl, type Stitch } from "../data/stitches";
 
 /** Mirrors the "Property 1" variant of the Figma stitch option component. */
-export type StitchCardState = "Selected" | "Unselected";
+type StitchCardState = "Selected" | "Unselected";
 
 type StitchCardProps = {
   stitch: Stitch;
@@ -19,6 +20,8 @@ const cardStyles: Record<StitchCardState, string> = {
 // Each card is a radio option: one stitch can be chosen at a time, and
 // clicking the chosen stitch again changes nothing.
 function StitchCard({ stitch, state, onSelect }: StitchCardProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   return (
     <label className="block cursor-pointer">
       <input
@@ -34,15 +37,30 @@ function StitchCard({ stitch, state, onSelect }: StitchCardProps) {
         data-state={state}
         className={`flex flex-col gap-[9px] rounded-[14px] outline-offset-2 outline-dark-green peer-focus-visible:outline-2 ${cardStyles[state]}`}
       >
-        <img
-          src={stitchImageUrl(stitch)}
-          alt={stitch.name}
-          width={168}
-          height={92}
-          loading="eager"
-          className="h-[92px] w-full rounded-[9px] object-cover"
-        />
-        <figcaption className="text-center text-[13px] leading-[1.45]">
+        {imageFailed ? (
+          // Same size as the photo, so the card and grid don't move.
+          <div
+            role="img"
+            aria-label={stitch.name}
+            className="flex h-[92px] w-full items-center justify-center rounded-[9px] border border-dashed border-light-green bg-cream px-2 text-center font-display text-xl"
+          >
+            {stitch.name}
+          </div>
+        ) : (
+          <img
+            src={stitchImageUrl(stitch)}
+            alt={stitch.name}
+            width={168}
+            height={92}
+            onError={() => setImageFailed(true)}
+            className="h-[92px] w-full rounded-[9px] object-cover"
+          />
+        )}
+        {/* Hidden from screen readers: the radio and photo already give the name. */}
+        <figcaption
+          aria-hidden="true"
+          className="text-center text-[13px] leading-[1.45]"
+        >
           {stitch.name}
         </figcaption>
       </figure>
