@@ -62,4 +62,21 @@ describe("App", () => {
     render(<App />);
     expect(selectedNames()).toEqual(["Half Double"]);
   });
+
+  it("shows the default color palette below the stitch choice", () => {
+    const { unmount } = render(<App />);
+    const headings = screen.getAllByRole("heading", { level: 2 });
+    expect(headings.map((heading) => heading.textContent)).toEqual([
+      "Stitch choice",
+      "Color palette",
+    ]);
+    expect(screen.getByText("Color 1: #527553")).toBeInTheDocument();
+    expect(screen.getByText("Color 2: empty")).toBeInTheDocument();
+
+    // A fresh load (page refresh) starts from the default again.
+    unmount();
+    render(<App />);
+    expect(screen.getByText("Color 1: #527553")).toBeInTheDocument();
+    expect(screen.getByText("Color 2: empty")).toBeInTheDocument();
+  });
 });
