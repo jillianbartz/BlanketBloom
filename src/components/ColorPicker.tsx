@@ -1,4 +1,4 @@
-import { useState, type FocusEvent } from "react";
+import { useState, type ClipboardEvent, type FocusEvent } from "react";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 import { isHexCode } from "../data/palette";
 import "./ColorPicker.css";
@@ -17,6 +17,13 @@ function ColorPicker({ color, onChange }: ColorPickerProps) {
   // another color at "#527". Only full 6-digit codes are passed on.
   function handleChange(value: string) {
     if (isHexCode(value)) onChange(value.toUpperCase());
+  }
+
+  // The plugin keeps any hex digits it finds in pasted text, so pasting
+  // "rgb(82, 117, 83)" would give #B82117. Only hex digits can be pasted.
+  function handlePaste(event: ClipboardEvent<HTMLInputElement>) {
+    const text = event.clipboardData.getData("text").trim();
+    if (!/^#?[0-9a-f]{1,6}$/i.test(text)) event.preventDefault();
   }
 
   // Leaving the field with an incomplete code goes back to the chosen color.
@@ -39,6 +46,7 @@ function ColorPicker({ color, onChange }: ColorPickerProps) {
           color={color}
           onChange={handleChange}
           onBlur={handleBlur}
+          onPaste={handlePaste}
           prefixed
           autoComplete="off"
           className="min-w-0 flex-1 text-right text-xs uppercase outline-none"

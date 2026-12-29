@@ -64,6 +64,26 @@ describe("ColorPicker", () => {
     },
   );
 
+  // fireEvent returns false when the paste is blocked.
+  const paste = (text: string) =>
+    fireEvent.paste(field(), { clipboardData: { getData: () => text } });
+
+  it.each(["#B05A7A", "b05a7a", " #B05A7A\n", "B05"])(
+    "allows pasting the hex digits %j",
+    (text) => {
+      renderPicker();
+      expect(paste(text)).toBe(true);
+    },
+  );
+
+  it.each(["rgb(82, 117, 83)", "#12345678", "red", "#", ""])(
+    "blocks pasting %j, which isn't a hex code",
+    (text) => {
+      renderPicker();
+      expect(paste(text)).toBe(false);
+    },
+  );
+
   it("shows the new hex code when a slider moves", () => {
     const onChange = renderPicker("#FF0000");
     fireEvent.keyDown(screen.getByRole("slider", { name: "Hue" }), {
