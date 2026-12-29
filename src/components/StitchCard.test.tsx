@@ -45,4 +45,14 @@ describe("StitchCard", () => {
     expect(onSelect).not.toHaveBeenCalled();
     expect(screen.getByRole("radio", { name: "Granny" })).toBeChecked();
   });
+
+  it("hides the visible caption from screen readers but keeps the alt text", () => {
+    render(
+      <StitchCard stitch={granny} state="Unselected" onSelect={vi.fn()} />,
+    );
+    expect(
+      screen.getByText("Granny", { selector: "figcaption" }),
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("img", { name: "Granny" })).toBeInTheDocument();
+  });
 });

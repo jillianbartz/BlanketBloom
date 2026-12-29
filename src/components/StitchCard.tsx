@@ -41,7 +41,11 @@ function StitchCard({ stitch, state, onSelect }: StitchCardProps) {
           height={92}
           className="h-[92px] w-full rounded-[9px] object-cover"
         />
-        <figcaption className="text-center text-[13px] leading-[1.45]">
+        {/* Hidden from screen readers: the radio and photo already give the name. */}
+        <figcaption
+          aria-hidden="true"
+          className="text-center text-[13px] leading-[1.45]"
+        >
           {stitch.name}
         </figcaption>
       </figure>
