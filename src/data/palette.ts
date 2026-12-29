@@ -7,18 +7,31 @@ export type Palette = {
   "color-2": PaletteColor;
 };
 
-const DEFAULT_COLOR = "#527553";
+/** Which of the two colors: "color-1" or "color-2". */
+export type PaletteSlot = keyof Palette;
 
 /** The palette when the page opens or is refreshed: green, and one empty box. */
 export const DEFAULT_PALETTE: Palette = {
-  "color-1": DEFAULT_COLOR,
+  "color-1": "#527553",
   "color-2": null,
 };
 
-/** The picker starts on the same green as color-1. */
-export const DEFAULT_PICKER_COLOR: string = DEFAULT_COLOR;
+/** What the picker shows while the empty box is selected. */
+export const EMPTY_PICKER_COLOR = "#FFFFFF";
 
 /** True for "#" followed by exactly 6 hex digits, in upper or lower case. */
 export function isHexCode(value: string): boolean {
   return /^#[0-9a-f]{6}$/i.test(value);
+}
+
+/**
+ * Returns the palette with one color changed and the other left alone. Anything
+ * other than a 6-digit hex code is ignored.
+ */
+export function setPaletteColor(
+  palette: Palette,
+  slot: PaletteSlot,
+  color: string,
+): Palette {
+  return isHexCode(color) ? { ...palette, [slot]: color } : palette;
 }

@@ -3,7 +3,7 @@ import ColorPalette from "./components/ColorPalette";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import StitchGrid from "./components/StitchGrid";
-import { DEFAULT_PALETTE, type Palette } from "./data/palette";
+import { DEFAULT_PALETTE, setPaletteColor, type Palette } from "./data/palette";
 import { DEFAULT_STITCH_ID } from "./data/stitches";
 
 function App() {
@@ -14,9 +14,9 @@ function App() {
   const [selectedStitchId, setSelectedStitchId] =
     useState<string>(DEFAULT_STITCH_ID);
 
-  // The palette for this page session, also reset by a refresh. BB-15 adds the
-  // setter, when users can change colors.
-  const [palette] = useState<Palette>(DEFAULT_PALETTE);
+  // The palette for this page session, also reset by a refresh. Later features
+  // (preview, directions) can read it from here.
+  const [palette, setPalette] = useState<Palette>(DEFAULT_PALETTE);
 
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-[1200px] flex-col gap-10 px-16 py-12">
@@ -28,7 +28,12 @@ function App() {
             selectedId={selectedStitchId}
             onSelect={setSelectedStitchId}
           />
-          <ColorPalette palette={palette} />
+          <ColorPalette
+            palette={palette}
+            onColorChange={(slot, color) =>
+              setPalette((current) => setPaletteColor(current, slot, color))
+            }
+          />
         </div>
         {/* The blanket preview column goes here in a later epic. */}
       </main>

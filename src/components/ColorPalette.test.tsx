@@ -1,67 +1,76 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { DEFAULT_PALETTE } from "../data/palette";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { DEFAULT_PALETTE, type Palette } from "../data/palette";
 import ColorPalette from "./ColorPalette";
 
-function boxes() {
-  return within(
-    screen.getByRole("region", { name: "Color palette" }),
-  ).getAllByRole("listitem");
+function renderPalette(palette: Palette = DEFAULT_PALETTE) {
+  const onColorChange = vi.fn();
+  render(<ColorPalette palette={palette} onColorChange={onColorChange} />);
+  return onColorChange;
 }
+
+const box = (name: RegExp) => screen.getByRole("radio", { name });
+const swatch = (name: RegExp) => box(name).nextElementSibling;
+const caption = (name: RegExp) => box(name).parentElement?.lastElementChild;
+const field = () => screen.getByRole("textbox", { name: "HEX" });
 
 describe("ColorPalette", () => {
   it("shows the Color palette heading", () => {
-    render(<ColorPalette palette={DEFAULT_PALETTE} />);
+    renderPalette();
     expect(
       screen.getByRole("heading", { level: 2, name: "Color palette" }),
     ).toBeInTheDocument();
   });
 
-  it("shows color-1 on the left, filled, with its hex code below", () => {
-    render(<ColorPalette palette={DEFAULT_PALETTE} />);
-    const [left] = boxes();
-    expect(left.firstElementChild).toHaveStyle({ backgroundColor: "#527553" });
-    expect(within(left).getByText("#527553")).toBeInTheDocument();
-    expect(within(left).getByText("Color 1: #527553")).toBeInTheDocument();
+  it("shows color-1 on the left with its hex code, and color-2 empty", () => {
+    renderPalette();
+    expect(
+      screen.getAllByRole("radio").map((radio) => radio.ariaLabel),
+    ).toEqual(["Color 1: #527553", "Color 2: empty"]);
+    expect(swatch(/Color 1/)).toHaveStyle({ backgroundColor: "#527553" });
+    expect(caption(/Color 1/)).toHaveTextContent("#527553");
+    expect(swatch(/Color 2/)).not.toHaveAttribute("style");
+    expect(caption(/Color 2/)?.textContent).toBe("#");
   });
 
-  it("shows color-2 on the right, empty, with # below", () => {
-    render(<ColorPalette palette={DEFAULT_PALETTE} />);
-    expect(boxes()).toHaveLength(2);
-    const right = boxes()[1];
-    expect(right.firstElementChild).not.toHaveAttribute("style");
-    expect(right.firstElementChild).toHaveClass("border-pink");
-    expect(within(right).getByText("#")).toBeInTheDocument();
-    expect(within(right).getByText("Color 2: empty")).toBeInTheDocument();
+  it("starts with color-1 selected and highlighted", () => {
+    renderPalette();
+    expect(box(/Color 1/)).toBeChecked();
+    expect(box(/Color 2/)).not.toBeChecked();
+    expect(swatch(/Color 1/)).toHaveClass("border-light-green");
+    expect(swatch(/Color 2/)).toHaveClass("border-pink");
+    expect(field()).toHaveValue("#527553");
   });
 
-  it("shows whichever colors the palette holds", () => {
-    render(
-      <ColorPalette palette={{ "color-1": "#112233", "color-2": "#AABBCC" }} />,
-    );
-    const [left, right] = boxes();
-    expect(left.firstElementChild).toHaveStyle({ backgroundColor: "#112233" });
-    expect(right.firstElementChild).toHaveStyle({ backgroundColor: "#AABBCC" });
-    expect(within(right).getByText("#AABBCC")).toBeInTheDocument();
+  it("moves the selection, highlight and picker to the clicked box", () => {
+    renderPalette({ "color-1": "#112233", "color-2": "#AABBCC" });
+    fireEvent.click(swatch(/Color 2/) as Element);
+    expect(box(/Color 1/)).not.toBeChecked();
+    expect(box(/Color 2/)).toBeChecked();
+    expect(swatch(/Color 1/)).toHaveClass("border-pink");
+    expect(swatch(/Color 2/)).toHaveClass("border-light-green");
+    expect(field()).toHaveValue("#AABBCC");
+
+    fireEvent.click(swatch(/Color 1/) as Element);
+    expect(field()).toHaveValue("#112233");
   });
 
-  it("does nothing when a box is clicked", () => {
-    const { container } = render(<ColorPalette palette={DEFAULT_PALETTE} />);
-    const before = container.innerHTML;
-    for (const box of boxes()) {
-      fireEvent.click(box.firstElementChild as Element);
-    }
-    expect(container.innerHTML).toBe(before);
+  it("shows white in the picker for the empty box without filling it", () => {
+    const onColorChange = renderPalette();
+    fireEvent.click(swatch(/Color 2/) as Element);
+    expect(field()).toHaveValue("#FFFFFF");
+    expect(caption(/Color 2/)?.textContent).toBe("#");
+    expect(onColorChange).not.toHaveBeenCalled();
   });
 
-  it("does not change the boxes when a color is chosen in the picker", () => {
-    render(<ColorPalette palette={DEFAULT_PALETTE} />);
-    const before = boxes().map((box) => box.innerHTML);
-    const field = screen.getByRole("textbox", { name: "HEX" });
-    expect(field).toHaveValue("#527553");
+  it("changes only the selected box's color", () => {
+    const onColorChange = renderPalette();
+    fireEvent.change(field(), { target: { value: "#B05A7A" } });
+    expect(onColorChange).toHaveBeenLastCalledWith("color-1", "#B05A7A");
 
-    fireEvent.change(field, { target: { value: "#AABBCC" } });
-    expect(field).toHaveValue("#AABBCC");
-    expect(boxes().map((box) => box.innerHTML)).toEqual(before);
+    fireEvent.click(box(/Color 2/));
+    fireEvent.change(field(), { target: { value: "#8F572F" } });
+    expect(onColorChange).toHaveBeenLastCalledWith("color-2", "#8F572F");
+    expect(onColorChange).toHaveBeenCalledTimes(2);
   });
 });
