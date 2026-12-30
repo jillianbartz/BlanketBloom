@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   clearSecondColor,
+  countColors,
   DEFAULT_PALETTE,
   isHexCode,
   setPaletteColor,
@@ -63,6 +64,15 @@ describe("setPaletteColor", () => {
   it("allows both colors to be the same", () => {
     const next = setPaletteColor(start, "color-2", "#112233");
     expect(next).toEqual({ "color-1": "#112233", "color-2": "#112233" });
+  });
+});
+
+describe("countColors", () => {
+  it("counts 1 color by default and 2 once color-2 is set", () => {
+    expect(countColors(DEFAULT_PALETTE)).toBe(1);
+    expect(
+      countColors(setPaletteColor(DEFAULT_PALETTE, "color-2", "#8F572F")),
+    ).toBe(2);
   });
 });
 

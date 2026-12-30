@@ -16,6 +16,11 @@ export const DEFAULT_PALETTE: Palette = {
   "color-2": null,
 };
 
+/** How many colors the palette has: 1 or 2. */
+export function countColors(palette: Palette): number {
+  return Object.values(palette).filter((color) => color !== null).length;
+}
+
 /** What the picker shows while the empty box is selected. */
 export const EMPTY_PICKER_COLOR = "#FFFFFF";
 
