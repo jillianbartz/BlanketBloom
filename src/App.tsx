@@ -2,6 +2,7 @@ import { useState } from "react";
 import ColorPalette from "./components/ColorPalette";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import PatternGrid from "./components/PatternGrid";
 import StitchGrid from "./components/StitchGrid";
 import {
   clearSecondColor,
@@ -27,7 +28,7 @@ function App() {
     <div className="mx-auto flex min-h-svh w-full max-w-[1200px] flex-col gap-10 px-16 py-12">
       <Header />
       <main className="flex flex-1 items-start gap-12">
-        {/* Blanket choices column. The pattern section comes in a later epic. */}
+        {/* Blanket choices column. */}
         <div className="flex w-[576px] shrink-0 flex-col gap-8">
           <StitchGrid
             selectedId={selectedStitchId}
@@ -40,6 +41,7 @@ function App() {
             }
             onDeleteSecondColor={() => setPalette(clearSecondColor)}
           />
+          <PatternGrid />
         </div>
         {/* The blanket preview column goes here in a later epic. */}
       </main>
