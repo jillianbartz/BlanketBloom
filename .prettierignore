@@ -5,3 +5,6 @@ package-lock.json
 
 # Exported PRD: kept exactly as exported from Google Docs
 docs/prd/
+
+# Copies of the project made by other Claude Code sessions
+.claude/worktrees/
