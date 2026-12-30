@@ -17,3 +17,11 @@ export const patterns: readonly Pattern[] = [
   { id: "striped", name: "Striped", graphic: "stripes" },
   { id: "border", name: "Border", graphic: "border" },
 ];
+
+/** Looks up a pattern's full data by its id. Returns undefined for an unknown id. */
+export function findPattern(id: string): Pattern | undefined {
+  return patterns.find((pattern) => pattern.id === id);
+}
+
+/** The pattern selected when the page opens or is refreshed. */
+export const DEFAULT_PATTERN_ID = "solid";
