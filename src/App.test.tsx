@@ -75,12 +75,13 @@ describe("App", () => {
     expect(selectedNames()).toEqual(["Half Double"]);
   });
 
-  it("shows the default color palette below the stitch choice", () => {
+  it("shows the stitch, color and pattern sections in order", () => {
     render(<App />);
     const headings = screen.getAllByRole("heading", { level: 2 });
     expect(headings.map((heading) => heading.textContent)).toEqual([
       "Stitch choice",
       "Color palette",
+      "Pattern",
     ]);
     expect(colorNames()).toEqual(["Color 1: #527553", "Color 2: empty"]);
   });
@@ -137,5 +138,16 @@ describe("App", () => {
     expect(screen.getByRole("textbox", { name: "HEX" })).toHaveValue("#FFFFFF");
     typeHex("#445566");
     expect(colorNames()).toEqual(["Color 1: #527553", "Color 2: #445566"]);
+  });
+
+  it("keeps the pattern graphics the same when the palette changes", () => {
+    render(<App />);
+    const patternHtml = () =>
+      screen.getByRole("region", { name: "Pattern" }).innerHTML;
+    const before = patternHtml();
+    typeHex("#B05A7A");
+    fireEvent.click(screen.getByRole("radio", { name: /Color 2/ }));
+    typeHex("#8F572F");
+    expect(patternHtml()).toBe(before);
   });
 });
