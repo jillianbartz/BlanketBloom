@@ -77,6 +77,7 @@ These differences are on purpose:
 - **Hex codes below the boxes:** always sit on a 24px line. In Figma they move down 4px when color 2 is filled, which would make the text jump.
 - **Pattern card widths:** all three are 184px, to line up with the stitch cards. In Figma they are 185, 185 and 181px.
 - **Selected pattern card height:** the same as the others (91px). In Figma it is 2px taller, which would make the page shift on each click.
+- **Disabled pattern cards:** the mouse pointer shows a "not allowed" sign. Figma doesn't specify a pointer.
 - **Keyboard focus:** the control in use gets a 2px dark-green outline. Figma has no focus style.
 
 The selected border is the same green as the default color, so color 1 doesn't look selected on page load. That matches Figma and is a PM decision.

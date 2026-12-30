@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-/* Design tokens from the Figma "Design Tokens" frame. See design/design-notes.md. */
+/* Design tokens. See design/design-notes.md. */
 @theme {
+  /* From the Figma "Design Tokens" frame. */
   --color-dark-green: #3c4d3e;
   --color-light-green: #527553;
   --color-pink: #eecac1;
   --color-cream: #fff3e7;
 
-  /* Grays for disabled pattern cards. */
+  /* Grays from the Figma disabled pattern cards, not in that frame. */
   --color-disabled-fill: #ecede9;
   --color-disabled-border: #d3d6cf;
   --color-disabled-text: #92958f;
   --color-disabled-main: #aeaeae;
   --color-disabled-accent: #d2d2d2;
 
+  /* From the "Design Tokens" frame. */
   --font-display: "Macondo", cursive;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
