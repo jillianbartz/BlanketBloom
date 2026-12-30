@@ -3,22 +3,46 @@ import PatternGraphic from "./PatternGraphic";
 
 type PatternCardProps = {
   pattern: Pattern;
-  state: PatternState;
+  // BB-20 adds Disabled.
+  state: Exclude<PatternState, "Disabled">;
+  onSelect: (id: string) => void;
 };
 
-// Only the Unselected style exists so far. BB-21 adds Selected and BB-20 adds
-// Disabled.
-function PatternCard({ pattern, state }: PatternCardProps) {
+// The Selected variant has a 2px border instead of 1px, so its padding is 1px
+// smaller. That keeps every card the same size and stops the page shifting.
+const cardStyles: Record<PatternCardProps["state"], string> = {
+  Selected: "border-2 border-light-green p-[9px]",
+  Unselected: "border border-pink p-[10px]",
+};
+
+// Each card is a radio option: one pattern can be chosen at a time, and
+// clicking the chosen pattern again changes nothing.
+function PatternCard({ pattern, state, onSelect }: PatternCardProps) {
   return (
-    <figure
-      data-state={state}
-      className="flex flex-col gap-[10px] rounded-xl border border-pink p-[10px]"
-    >
-      <PatternGraphic graphic={pattern.graphic} />
-      <figcaption className="text-center text-xs leading-[1.45]">
-        {pattern.name}
-      </figcaption>
-    </figure>
+    <label className="block cursor-pointer">
+      <input
+        type="radio"
+        name="pattern"
+        value={pattern.id}
+        checked={state === "Selected"}
+        onChange={() => onSelect(pattern.id)}
+        aria-label={pattern.name}
+        className="peer sr-only"
+      />
+      <figure
+        data-state={state}
+        className={`flex flex-col gap-[10px] rounded-xl outline-offset-2 outline-dark-green peer-focus-visible:outline-2 ${cardStyles[state]}`}
+      >
+        <PatternGraphic graphic={pattern.graphic} />
+        {/* Hidden from screen readers: the radio already gives the name. */}
+        <figcaption
+          aria-hidden="true"
+          className="text-center text-xs leading-[1.45]"
+        >
+          {pattern.name}
+        </figcaption>
+      </figure>
+    </label>
   );
 }
 

@@ -1,24 +1,26 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { patterns } from "../data/patterns";
 import PatternGrid from "./PatternGrid";
 
-function renderCards() {
-  render(<PatternGrid />);
-  const section = screen.getByRole("region", { name: "Pattern" });
-  return within(section).getAllByRole("figure");
+function renderGrid(selectedId = "solid") {
+  const onSelect = vi.fn();
+  render(<PatternGrid selectedId={selectedId} onSelect={onSelect} />);
+  const group = screen.getByRole("radiogroup", { name: "Pattern" });
+  return { onSelect, cards: within(group).getAllByRole("figure") };
 }
 
 describe("PatternGrid", () => {
   it("shows the Pattern heading", () => {
-    render(<PatternGrid />);
+    renderGrid();
     expect(
       screen.getByRole("heading", { level: 2, name: "Pattern" }),
     ).toBeInTheDocument();
   });
 
   it("shows Solid, Striped and Border in order", () => {
-    expect(renderCards().map((card) => card.textContent)).toEqual([
+    const { cards } = renderGrid();
+    expect(cards.map((card) => card.textContent)).toEqual([
       "Solid",
       "Striped",
       "Border",
@@ -26,7 +28,7 @@ describe("PatternGrid", () => {
   });
 
   it("shows each pattern's own graphic with its label below", () => {
-    renderCards().forEach((card, index) => {
+    renderGrid().cards.forEach((card, index) => {
       expect(card.firstElementChild).toHaveAttribute(
         "data-graphic",
         patterns[index]?.graphic,
@@ -37,9 +39,24 @@ describe("PatternGrid", () => {
     });
   });
 
-  it("starts every pattern as Unselected", () => {
-    for (const card of renderCards()) {
-      expect(card).toHaveAttribute("data-state", "Unselected");
-    }
+  it.each(patterns)("marks only $name as Selected", ({ id }) => {
+    const { cards } = renderGrid(id);
+    expect(cards.map((card) => card.getAttribute("data-state"))).toEqual(
+      patterns.map((pattern) =>
+        pattern.id === id ? "Selected" : "Unselected",
+      ),
+    );
+  });
+
+  it("passes the clicked pattern's id to onSelect", () => {
+    const { onSelect } = renderGrid();
+    fireEvent.click(screen.getByRole("radio", { name: "Border" }));
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith("border");
+  });
+
+  it("does nothing when the selected pattern is clicked again", () => {
+    const { onSelect } = renderGrid("striped");
+    fireEvent.click(screen.getByRole("radio", { name: "Striped" }));
+    expect(onSelect).not.toHaveBeenCalled();
   });
 });

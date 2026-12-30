@@ -10,6 +10,7 @@ import {
   setPaletteColor,
   type Palette,
 } from "./data/palette";
+import { DEFAULT_PATTERN_ID } from "./data/patterns";
 import { DEFAULT_STITCH_ID } from "./data/stitches";
 
 function App() {
@@ -23,6 +24,11 @@ function App() {
   // The palette for this page session, also reset by a refresh. Later features
   // (preview, directions) can read it from here.
   const [palette, setPalette] = useState<Palette>(DEFAULT_PALETTE);
+
+  // The selected pattern for this page session, also reset by a refresh. It is
+  // always a valid pattern id; use findPattern() for the full data.
+  const [selectedPatternId, setSelectedPatternId] =
+    useState<string>(DEFAULT_PATTERN_ID);
 
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-[1200px] flex-col gap-10 px-16 py-12">
@@ -41,7 +47,10 @@ function App() {
             }
             onDeleteSecondColor={() => setPalette(clearSecondColor)}
           />
-          <PatternGrid />
+          <PatternGrid
+            selectedId={selectedPatternId}
+            onSelect={setSelectedPatternId}
+          />
         </div>
         {/* The blanket preview column goes here in a later epic. */}
       </main>

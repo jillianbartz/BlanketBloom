@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import App from "./App";
 import { stitches } from "./data/stitches";
@@ -11,6 +11,23 @@ function selectedNames() {
           .checked,
     )
     .map((stitch) => stitch.name);
+}
+
+// Names of the pattern cards shown as Selected. Also checks that each card's
+// look matches its radio button.
+function selectedPatterns() {
+  const group = screen.getByRole("radiogroup", { name: "Pattern" });
+  return within(group)
+    .getAllByRole<HTMLInputElement>("radio")
+    .filter((radio) => {
+      const card = radio.closest("label")?.querySelector("figure");
+      expect(card).toHaveAttribute(
+        "data-state",
+        radio.checked ? "Selected" : "Unselected",
+      );
+      return radio.checked;
+    })
+    .map((radio) => radio.ariaLabel);
 }
 
 function colorNames() {
@@ -140,10 +157,46 @@ describe("App", () => {
     expect(colorNames()).toEqual(["Color 1: #527553", "Color 2: #445566"]);
   });
 
+  it("has exactly one pattern selected on load and after each selection", () => {
+    render(<App />);
+    expect(selectedPatterns()).toEqual(["Solid"]);
+
+    for (const name of ["Striped", "Border", "Solid"]) {
+      // Clicking the label under the graphic selects the card.
+      fireEvent.click(screen.getByText(name));
+      expect(selectedPatterns()).toEqual([name]);
+
+      // Re-clicking the selected pattern changes nothing.
+      fireEvent.click(screen.getByText(name));
+      expect(selectedPatterns()).toEqual([name]);
+    }
+  });
+
+  it("resets to Solid on a fresh load (page refresh)", () => {
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByRole("radio", { name: "Border" }));
+    expect(selectedPatterns()).toEqual(["Border"]);
+
+    unmount();
+    render(<App />);
+    expect(selectedPatterns()).toEqual(["Solid"]);
+  });
+
+  it("keeps the pattern separate from the stitch and colors", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("radio", { name: "Moss" }));
+    typeHex("#B05A7A");
+    expect(selectedPatterns()).toEqual(["Solid"]);
+
+    fireEvent.click(screen.getByRole("radio", { name: "Striped" }));
+    expect(selectedNames()).toEqual(["Moss"]);
+    expect(colorNames()).toEqual(["Color 1: #B05A7A", "Color 2: empty"]);
+  });
+
   it("keeps the pattern graphics the same when the palette changes", () => {
     render(<App />);
     const patternHtml = () =>
-      screen.getByRole("region", { name: "Pattern" }).innerHTML;
+      screen.getByRole("radiogroup", { name: "Pattern" }).innerHTML;
     const before = patternHtml();
     typeHex("#B05A7A");
     fireEvent.click(screen.getByRole("radio", { name: /Color 2/ }));
