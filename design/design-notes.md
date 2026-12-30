@@ -25,10 +25,19 @@ The Figma file has no Figma Variables. Tokens are documented in the **Design Tok
 | pink        | `#EECAC1` | `pink`        | Borders, dividers, selected card fill   |
 | cream       | `#FFF3E7` | `cream`       | Page background                         |
 
+Grays for disabled pattern cards, taken from the Disabled variants. They aren't in the Design Tokens frame:
+
+| Hex       | Tailwind name     | Used for                                   |
+| --------- | ----------------- | ------------------------------------------ |
+| `#ECEDE9` | `disabled-fill`   | Card background                            |
+| `#D3D6CF` | `disabled-border` | Card border                                |
+| `#92958F` | `disabled-text`   | Card label                                 |
+| `#AEAEAE` | `disabled-main`   | Graphic, in place of green, at 75% opacity |
+| `#D2D2D2` | `disabled-accent` | Graphic, in place of pink, at 75% opacity  |
+
 Colors seen in the wireframes but **not yet tokens** (they belong to later stories):
 
 - `#F8E8DB`: blanket preview panel background
-- `#ECEDE9`, `#D3D6CF`, `#92958F`: disabled pattern cards
 
 ### Fonts
 
@@ -53,7 +62,8 @@ Both fonts load from Google Fonts (see `index.html`). License details are in [as
 - **Pattern** (node 21:8): title in Macondo 25.5px, then a row of three cards (Solid, Striped, Border) with 12px gaps.
   - **Unselected card:** 1px pink border, 12px corners and 10px padding, with a DM Sans 12px label 10px below the graphic.
   - **Selected card** (node 83:3969): 2px light-green border and no fill, unlike the selected stitch card.
-  - **Graphics:** 42px high with 6px corners, always light-green and pink. Striped has six 7px bands. Border has a 6px pink edge. They don't follow the user's palette.
+  - **Disabled card** (node 83:3954): same size as Unselected, in the disabled grays, with the whole card at 72% opacity. Used for Striped and Border while the palette has one color.
+  - **Graphics:** 42px high with 6px corners, always light-green and pink (or gray when disabled). Striped has six 7px bands. Border has a 6px pink edge. They don't follow the user's palette.
 - **Footer** (node 21:11): "Made with ♡ by Jillian Bartz", Macondo 15.5px, line-height 21px, light-green, centered.
 
 Several Figma layer names are out of date (for example, the tagline layer is named "Choose your stitches. Find your colors. Make it yours."). Build from the visible text, not the layer names.

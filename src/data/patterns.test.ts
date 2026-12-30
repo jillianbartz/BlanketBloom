@@ -20,11 +20,18 @@ describe("patterns", () => {
       id: "striped",
       name: "Striped",
       graphic: "stripes",
+      colorsNeeded: 2,
     });
     expect(findPattern("not-a-pattern")).toBeUndefined();
   });
 
-  it("uses Solid as the default pattern", () => {
+  it("uses Solid, which needs 1 color, as the default pattern", () => {
     expect(findPattern(DEFAULT_PATTERN_ID)?.name).toBe("Solid");
+    expect(findPattern(DEFAULT_PATTERN_ID)?.colorsNeeded).toBe(1);
+  });
+
+  it("needs 2 colors for Striped and Border", () => {
+    expect(findPattern("striped")?.colorsNeeded).toBe(2);
+    expect(findPattern("border")?.colorsNeeded).toBe(2);
   });
 });

@@ -6,6 +6,7 @@ import PatternGrid from "./components/PatternGrid";
 import StitchGrid from "./components/StitchGrid";
 import {
   clearSecondColor,
+  countColors,
   DEFAULT_PALETTE,
   setPaletteColor,
   type Palette,
@@ -30,6 +31,13 @@ function App() {
   const [selectedPatternId, setSelectedPatternId] =
     useState<string>(DEFAULT_PATTERN_ID);
 
+  // Striped and Border need two colors, so deleting color-2 also goes back to
+  // Solid. The old pattern isn't remembered if a second color is added again.
+  function deleteSecondColor() {
+    setPalette(clearSecondColor);
+    setSelectedPatternId(DEFAULT_PATTERN_ID);
+  }
+
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-[1200px] flex-col gap-10 px-16 py-12">
       <Header />
@@ -45,10 +53,11 @@ function App() {
             onColorChange={(slot, color) =>
               setPalette((current) => setPaletteColor(current, slot, color))
             }
-            onDeleteSecondColor={() => setPalette(clearSecondColor)}
+            onDeleteSecondColor={deleteSecondColor}
           />
           <PatternGrid
             selectedId={selectedPatternId}
+            colorCount={countColors(palette)}
             onSelect={setSelectedPatternId}
           />
         </div>

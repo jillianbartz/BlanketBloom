@@ -1,13 +1,20 @@
-import { patterns } from "../data/patterns";
+import { patterns, type Pattern, type PatternState } from "../data/patterns";
 import PatternCard from "./PatternCard";
 
 type PatternGridProps = {
   /** Id of the selected pattern. */
   selectedId: string;
+  /** How many colors the palette has. Patterns that need more are Disabled. */
+  colorCount: number;
   onSelect: (id: string) => void;
 };
 
-function PatternGrid({ selectedId, onSelect }: PatternGridProps) {
+function PatternGrid({ selectedId, colorCount, onSelect }: PatternGridProps) {
+  function stateOf(pattern: Pattern): PatternState {
+    if (pattern.colorsNeeded > colorCount) return "Disabled";
+    return pattern.id === selectedId ? "Selected" : "Unselected";
+  }
+
   return (
     <section className="flex flex-col gap-[14px]">
       <h2
@@ -25,7 +32,7 @@ function PatternGrid({ selectedId, onSelect }: PatternGridProps) {
           <PatternCard
             key={pattern.id}
             pattern={pattern}
-            state={pattern.id === selectedId ? "Selected" : "Unselected"}
+            state={stateOf(pattern)}
             onSelect={onSelect}
           />
         ))}
