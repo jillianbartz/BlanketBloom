@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { patterns } from "../data/patterns";
 import PatternGrid from "./PatternGrid";
@@ -89,4 +95,27 @@ describe("PatternGrid", () => {
       expect(onSelect).not.toHaveBeenCalled();
     },
   );
+
+  it("draws disabled graphics in gray, and enabled ones in green and pink", () => {
+    // Every color used inside a card's graphic. Named without "bg-", so Tailwind
+    // doesn't add unused styles for this file.
+    const colorsOf = (card: HTMLElement | undefined) =>
+      new Set(
+        card?.firstElementChild?.innerHTML.match(
+          /light-green|pink|disabled-main|disabled-accent/g,
+        ),
+      );
+    const gray = new Set(["disabled-main", "disabled-accent"]);
+    const color = new Set(["light-green", "pink"]);
+
+    const oneColor = renderGrid("solid", 1).cards;
+    expect(colorsOf(oneColor[0])).toEqual(new Set(["light-green"]));
+    expect(colorsOf(oneColor[1])).toEqual(gray);
+    expect(colorsOf(oneColor[2])).toEqual(gray);
+    cleanup();
+
+    const twoColors = renderGrid("solid", 2).cards;
+    expect(colorsOf(twoColors[1])).toEqual(color);
+    expect(colorsOf(twoColors[2])).toEqual(color);
+  });
 });
