@@ -7,6 +7,13 @@
   --color-pink: #eecac1;
   --color-cream: #fff3e7;
 
+  /* Grays for disabled pattern cards. */
+  --color-disabled-fill: #ecede9;
+  --color-disabled-border: #d3d6cf;
+  --color-disabled-text: #92958f;
+  --color-disabled-main: #aeaeae;
+  --color-disabled-accent: #d2d2d2;
+
   --font-display: "Macondo", cursive;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }

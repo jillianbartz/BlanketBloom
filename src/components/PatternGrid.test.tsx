@@ -3,9 +3,15 @@ import { describe, expect, it, vi } from "vitest";
 import { patterns } from "../data/patterns";
 import PatternGrid from "./PatternGrid";
 
-function renderGrid(selectedId = "solid") {
+function renderGrid(selectedId = "solid", colorCount = 2) {
   const onSelect = vi.fn();
-  render(<PatternGrid selectedId={selectedId} onSelect={onSelect} />);
+  render(
+    <PatternGrid
+      selectedId={selectedId}
+      colorCount={colorCount}
+      onSelect={onSelect}
+    />,
+  );
   const group = screen.getByRole("radiogroup", { name: "Pattern" });
   return { onSelect, cards: within(group).getAllByRole("figure") };
 }
@@ -59,4 +65,28 @@ describe("PatternGrid", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Striped" }));
     expect(onSelect).not.toHaveBeenCalled();
   });
+
+  it("disables Striped and Border, but not Solid, with 1 color", () => {
+    const { cards } = renderGrid("solid", 1);
+    expect(cards.map((card) => card.getAttribute("data-state"))).toEqual([
+      "Selected",
+      "Disabled",
+      "Disabled",
+    ]);
+    expect(screen.getByRole("radio", { name: "Solid" })).toBeEnabled();
+    expect(screen.getByRole("radio", { name: "Striped" })).toBeDisabled();
+    expect(screen.getByRole("radio", { name: "Border" })).toBeDisabled();
+  });
+
+  it.each(["Striped", "Border"])(
+    "does nothing when %s is clicked while disabled",
+    (name) => {
+      const { onSelect } = renderGrid("solid", 1);
+      fireEvent.click(screen.getByText(name));
+      // .click() follows the browser's rules for disabled controls. fireEvent
+      // would skip them.
+      screen.getByRole("radio", { name }).click();
+      expect(onSelect).not.toHaveBeenCalled();
+    },
+  );
 });
